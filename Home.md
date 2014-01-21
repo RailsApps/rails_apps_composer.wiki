@@ -1,1 +1,0 @@
-Welcome to the rails_apps_composer wiki!

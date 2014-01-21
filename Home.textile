@@ -1,0 +1,3 @@
+Welcome to the rails_apps_composer wiki!
+
+* "Guide to the Rails Apps Composer Gem":https://github.com/RailsApps/rails_apps_composer/wiki/tutorial-rails-apps-composer
