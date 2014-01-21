@@ -33,15 +33,15 @@ If you are new to Rails, try the "Rails Composer":http://railsapps.github.io/rai
 
 h2(#TOC). Table of Contents
 
-* "Overview":#Overview
-* "Recipes":#Recipes
-* "Usage":#Usage
-* "Diagnostics":#Diagnostics
-* "Hacking the Gem":#Hacking
-* "Anatomy of a Recipe":#Anatomy
-* "Architecture":#Architecture
-* "Defaults File":#Defaults
-* "Issues":#Issues
+* "Overview":#overview
+* "Recipes":#recipes
+* "Usage":#usage
+* "Diagnostics":#diagnostics
+* "Hacking the Gem":#hacking-the-gem
+* "Anatomy of a Recipe":#anatomy-of-a-recipe
+* "Architecture":#architecture
+* "Defaults File":#defaults-file
+* "Issues":#issues
 
 h2(#Introduction). Introduction
 
