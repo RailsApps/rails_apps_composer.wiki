@@ -517,7 +517,7 @@ $ rvm use ruby-1.9.3@rails_apps_composer --create
 Install the gems needed for development:
 
 <pre>
-$ gem install rails i18n thor mg
+$ gem install rails i18n thor mg rspec
 </pre>
 
 Now you can download the source code and begin hacking.
