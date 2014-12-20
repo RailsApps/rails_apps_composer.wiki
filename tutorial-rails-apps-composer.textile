@@ -717,7 +717,7 @@ The "run_after" directive can be given a list of recipes to constrain order of e
 
 The "args" directive passes the @-T@ or @-O@ flags to the @rails new@ command to force it to skip Test::Unit or Active Record. This has no affect on application templates and is only useful when an application is generated interactively.
 
-See the section below, "Configuring Recipes with YAML":#yaml, to learn how to set configuration prompts using the YAML format.
+See the section below, "Configuring Recipes with YAML":#configuring-recipes-with-yaml, to learn how to set configuration prompts using the YAML format.
 
 h3. Thor and Rails Generator Methods
 
@@ -928,7 +928,7 @@ config:
       choices: [ ["Foobar", "foobar"], ["Foobaz", "foobaz"] ]
 </pre>
 
-See the section below, "Configuring Recipes with YAML":#yaml, to learn how to set configuration prompts using the YAML format.
+See the section below, "Configuring Recipes with YAML":#configuring-recipes-with-yaml, to learn how to set configuration prompts using the YAML format.
 
 h4. Adding a Gem
 
@@ -1007,7 +1007,7 @@ $ rails_apps_composer new myapp -r setup readme gems extras
 
 The example will execute all recipes in sequence to prompt the use for preferences, then execute each @after_bundler@ block, then run each @after_everything@ block in the sequence you've listed the recipes.
 
-You can also constrain execution order by setting the @run_after@ directive in the YAML matter appended to a recipe. See the section below, "Configuring Recipes with YAML":#yaml, to learn how to constrain execution order using the YAML format.
+You can also constrain execution order by setting the @run_after@ directive in the YAML matter appended to a recipe. See the section below, "Configuring Recipes with YAML":#configuring-recipes-with-yaml, to learn how to constrain execution order using the YAML format.
 
 You can force recipes to be loaded by setting the @requires@ directive in the YAML matter.
 
@@ -1027,7 +1027,7 @@ The @__END__@ keyword marks the transition from Ruby code to data. Everything th
 
 Descriptive data is entered as key/value pairs including name, description, and author.
 
-h3(#yaml). Configuring Recipes with YAML
+h3(#configuring-recipes-with-yaml). Configuring Recipes with YAML
 
 Any recipe can ask the user for preferences and execute commands conditionally.
 
