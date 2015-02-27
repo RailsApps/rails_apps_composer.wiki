@@ -77,7 +77,7 @@ h2(#Overview). Overview
 This guide covers use of the rails_apps_composer gem as:
 
 * a tool to build a *starter app* from recipes
-* a tool to generate a reusuable *application template*
+* a tool to generate a reusable *application template*
 
 There are two ways to use rails_apps_composer as a tool:
 
@@ -188,7 +188,7 @@ You don't have to write a recipe to add a gem. Write custom recipes or modify th
 
 h4. Testing
 
-The _testing_ recipe allows you to specify your testing framework. The core recipe offers a choice of popular frameworks for unit testing (Test::Unit or RSpec) and integration testinng (Cucumber) as well as fixture replacements (Factory Girl or Machinist). If you prefer a testing framework that is not offered in the core recipe, please add it to the _testing_ recipe and submit a pull request so we can make your choice available to others.
+The _testing_ recipe allows you to specify your testing framework. The core recipe offers a choice of popular frameworks for unit testing (Test::Unit or RSpec) and integration testing (Cucumber) as well as fixture replacements (Factory Girl or Machinist). If you prefer a testing framework that is not offered in the core recipe, please add it to the _testing_ recipe and submit a pull request so we can make your choice available to others.
 
 The _testing_ recipe is one of the more complex recipes because setting up a testing framework often requires running generators and modifying configuration files based on other choices you've made (such as a choice of database or authentication).
 
@@ -198,7 +198,7 @@ Many applications must send email, especially "transactional email" (for example
 
 h4. Models, Controllers, Views, Routes
 
-Seelct the _models_, _controllers_, _views_, and _routes_ recipes to create simple starter apps for your own project. Depending on other preferences you've selected, you can choose:
+Select the _models_, _controllers_, _views_, and _routes_ recipes to create simple starter apps for your own project. Depending on other preferences you've selected, you can choose:
 
 <pre>
 question  Install a starter app?
