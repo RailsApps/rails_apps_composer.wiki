@@ -1362,7 +1362,7 @@ prefs:
   :prod_webserver: same
   :database: sqlite
   :templates: erb
-  :unit_test: rspec
+  :tests: rspec
   :integration: cucumber
   :fixtures: factory_girl
   :frontend: none
