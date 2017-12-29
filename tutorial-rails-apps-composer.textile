@@ -2,8 +2,6 @@ h1. Guide to the Rails Apps Composer Gem
 
 h4. by Daniel Kehoe
 
-_Last updated 29 August 2012_
-
 The Rails Apps Composer gem installs a command line tool to assemble a Rails application from a collection of "recipes."
 
 What you can do with the rails_apps_composer gem:
