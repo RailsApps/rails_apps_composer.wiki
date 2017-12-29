@@ -670,7 +670,7 @@ end
 gem 'foobar' if prefer :foo, 'foobar'
 gem 'foobaz' if prefer :foo, 'foobaz'
 
-after_bundler do
+stage_two do
   # Code here is run after Bundler installs all the gems for the project.
   # Use this section to run generators and rake tasks.
   # Download any files from a repository for models, controllers, views, and routes.
@@ -680,8 +680,8 @@ after_bundler do
   route "root :to => 'foo#index'"
 end
 
-after_everything do
-  # This block is run after the 'after_bundler' block.
+stage_three do
+  # This block is run after the 'stage_two' block.
   # Use this section to finalize the application.
   # Run database migrations or make a final git commit.
 end
@@ -888,8 +888,8 @@ Here are the stages of the creation process:
 * @before_config@ stage
 * the application template prompts the use for preferences (the "quiz")
 * the application template modifies a Gemfile and runs @bundle install@
-* @after_bundler@ stage
-* @after_everything@ stage
+* @stage_two@ stage
+* @stage_three@ stage
 
 The rails_apps_composer recipes are not operative during the second stage of the process. Creating a new application is solely handled by the Rails generators.
 
@@ -959,33 +959,33 @@ h4. The After_bundler Stage
 
 After the Gemfile is prepared, the application template runs @bundle install@.
 
-The rails_apps_composer program uses the @after_bundler@ method to postpone execution of commands until after @bundle install@ runs.
+The rails_apps_composer program uses the @stage_two@ method to postpone execution of commands until after @bundle install@ runs.
 
-Most recipes will supply commands (as a block) to the @after_bundler@ method. The application template executes all code in @after_bundler@ blocks immediately after running @bundle install@.
+Most recipes will supply commands (as a block) to the @stage_two@ method. The application template executes all code in @stage_two@ blocks immediately after running @bundle install@.
 
-Here are examples of procedures to be executed during the @after_bundler@ stage:
+Here are examples of procedures to be executed during the @stage_two@ stage:
 
 * @generate@ commands to run generators after a gem is installed
 * code to create models, views, controllers, or views
 
-Most of your code will execute in the @after_bundler@ stage.
+Most of your code will execute in the @stage_two@ stage.
 
 h4. The After_everything Stage
 
 Sometimes you will have code that must execute after everything else is ready.
 
-The rails_apps_composer program provides an @after_everything@ method that postpones execution of commands until after @after_bundler@ runs.
+The rails_apps_composer program provides an @stage_three@ method that postpones execution of commands until after @stage_two@ runs.
 
-Like @after_bundler@, recipes supply commands as a block to the @after_everything@ method.
+Like @stage_two@, recipes supply commands as a block to the @stage_three@ method.
 
-Here are examples of procedures to be executed during the @after_everything@ stage:
+Here are examples of procedures to be executed during the @stage_three@ stage:
 
 * database migrations
 * seeding a database
 * removing unnecessary files and whitespace
 * final commit to a git repository
 
-The @after_everything@ stage is the place to clean up and finalize your application.
+The @stage_three@ stage is the place to clean up and finalize your application.
 
 h3(#order). Recipe Order
 
@@ -993,7 +993,7 @@ Recipe order is critical to successful execution of an application template. You
 
 For example, if a recipe attempts to manipulate a User model but the User model has not yet been created, the application template will fail.
 
-Just to review: Within a recipe, you specify order of execution by placing code in blocks supplied to the @before_config@, @after_bundler@, and @after_everything@ methods. The methods @before_config@, @after_bundler@, and @after_everything@ execute in sequence. Code that is not placed in one of these blocks executes between the @before_config@ and @after_bundler@ method calls.
+Just to review: Within a recipe, you specify order of execution by placing code in blocks supplied to the @before_config@, @stage_two@, and @stage_three@ methods. The methods @before_config@, @stage_two@, and @stage_three@ execute in sequence. Code that is not placed in one of these blocks executes between the @before_config@ and @stage_two@ method calls.
 
 But among recipes, what determines the order in which recipes execute?
 
@@ -1005,7 +1005,7 @@ In general, the easiest way to assure that recipes are executed in the order you
 $ rails_apps_composer new myapp -r setup readme gems extras
 </pre>
 
-The example will execute all recipes in sequence to prompt the use for preferences, then execute each @after_bundler@ block, then run each @after_everything@ block in the sequence you've listed the recipes.
+The example will execute all recipes in sequence to prompt the use for preferences, then execute each @stage_two@ block, then run each @stage_three@ block in the sequence you've listed the recipes.
 
 You can also constrain execution order by setting the @run_after@ directive in the YAML matter appended to a recipe. See the section below, "Configuring Recipes with YAML":#configuring-recipes-with-yaml, to learn how to constrain execution order using the YAML format.
 
